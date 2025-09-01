@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Axia Blog Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              secondary: "#1E40AF",
+            },
+          },
+        },
+        darkMode: "class",
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-950 min-h-screen antialiased">
+    <!-- Navigation -->
+    <nav
+      class="sticky top-0 z-40 bg-white/70 dark:bg-gray-900/60 backdrop-blur border-b border-gray-200 dark:border-gray-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary text-white shadow-sm"
+            >
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 6v6l4 2"
+                />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </span>
+            <a
+              href="index.html"
+              class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+              >Axia Blog</a
+            >
+          </div>
+          <div class="flex items-center space-x-1 sm:space-x-2">
+            <a
+              href="index.html"
+              class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition"
+              >Home</a
+            >
+            <a
+              href="blogs.html"
+              class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition"
+              >Blogs</a
+            >
+            <a
+              href="dashboard.html"
+              class="px-3 py-2 rounded-md text-sm font-medium text-primary"
+              >Dashboard</a
+            >
+            <a
+              href="login.html"
+              class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition hidden sm:inline-block"
+              >Login</a
+            >
+            <a
+              href="register.html"
+              class="hidden sm:inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md text-sm font-medium shadow-sm transition"
+              >Register</a
+            >
+            <button
+              id="logoutBtn"
+              class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition"
+            >
+              Logout
+            </button>
+            <button
+              id="themeToggle"
+              aria-label="Toggle theme"
+              class="ml-1 inline-flex items-center justify-center h-9 w-9 rounded-md border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+            >
+              <svg
+                id="iconSun"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  stroke-linecap="round"
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+                />
+              </svg>
+              <svg
+                id="iconMoon"
+                class="h-5 w-5 hidden"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Welcome Section -->
+      <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6 mb-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+              Welcome back,
+              <span id="userName" class="font-bold">User</span>!
+            </h1>
+            <p class="text-gray-600 dark:text-gray-300 mt-1">
+              Manage your blog posts and profile settings
+            </p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span
+              class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200"
+            >
+              <span id="userRole">User</span>
+            </span>
+            <button
+              id="newBlogBtn"
+              class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium"
+            >
+              New Blog Post
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
+          <div class="flex items-center">
+            <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+              <svg
+                class="h-8 w-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600 dark:text-gray-300">
+                Total Posts
+              </p>
+              <p
+                class="text-2xl font-semibold text-gray-900 dark:text-white"
+                id="totalPosts"
+              >
+                0
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
+          <div class="flex items-center">
+            <div class="p-3 rounded-full bg-green-100 text-green-600">
+              <svg
+                class="h-8 w-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600 dark:text-gray-300">
+                Published
+              </p>
+              <p
+                class="text-2xl font-semibold text-gray-900 dark:text-white"
+                id="publishedPosts"
+              >
+                0
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md p-6">
+          <div class="flex items-center">
+            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+              <svg
+                class="h-8 w-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600 dark:text-gray-300">
+                Drafts
+              </p>
+              <p
+                class="text-2xl font-semibold text-gray-900 dark:text-white"
+                id="draftPosts"
+              >
+                0
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md">
+        <div class="border-b border-gray-200 dark:border-gray-800">
+          <nav class="-mb-px flex space-x-8 px-6">
+            <button
+              class="tab-btn border-b-2 border-primary text-primary py-4 px-1 text-sm font-medium"
+              data-tab="my-blogs"
+            >
+              My Blogs
+            </button>
+            <button
+              class="tab-btn border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 text-sm font-medium"
+              data-tab="profile"
+            >
+              Profile
+            </button>
+            <button
+              id="adminTab"
+              class="tab-btn border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 text-sm font-medium hidden"
+              data-tab="admin"
+            >
+              Admin Panel
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="p-6">
+          <!-- My Blogs Tab -->
+          <div id="my-blogs" class="tab-content">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                My Blog Posts
+              </h3>
+              <div class="flex space-x-2">
+                <select
+                  id="statusFilter"
+                  class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-900 dark:text-gray-100"
+                >
+                  <option value="">All Status</option>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="myBlogsContainer">
+              <!-- Blog posts will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Profile Tab -->
+          <div id="profile" class="tab-content hidden">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-6">
+              Profile Settings
+            </h3>
+            <form id="profileForm" class="space-y-6 max-w-md">
+              <div>
+                <label
+                  for="profileUsername"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Username</label
+                >
+                <input
+                  type="text"
+                  id="profileUsername"
+                  name="username"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-900 dark:text-gray-100"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="profileEmail"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="profileEmail"
+                  name="email"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-900 dark:text-gray-100"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md font-medium"
+              >
+                Update Profile
+              </button>
+            </form>
+          </div>
+
+          <!-- Admin Tab -->
+          <div id="admin" class="tab-content hidden">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-6">
+              Admin Panel
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+                <h4 class="text-md font-medium text-gray-900 mb-4">
+                  User Management
+                </h4>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                  Manage user accounts and permissions
+                </p>
+                <button
+                  class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md text-sm font-medium"
+                >
+                  Manage Users
+                </button>
+              </div>
+
+              <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+                <h4 class="text-md font-medium text-gray-900 mb-4">
+                  Comment Moderation
+                </h4>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                  Review and moderate user comments
+                </p>
+                <button
+                  class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md text-sm font-medium"
+                >
+                  Moderate Comments
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Creation Modal -->
+    <div id="blogModal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0"
+      >
+        <div
+          class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="inline-block w-full max-w-4xl text-left align-bottom transition-all transform bg-white dark:bg-gray-900 rounded-lg shadow-xl sm:my-8 sm:align-middle sm:w-full"
+        >
+          <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center justify-between">
+              <h3
+                class="text-lg font-medium text-gray-900 dark:text-white"
+                id="modalTitle"
+              >
+                Create New Blog Post
+              </h3>
+              <button
+                type="button"
+                id="closeModal"
+                class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <form id="blogForm" class="px-6 py-4">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div class="md:col-span-2">
+                <label
+                  for="blogTitle"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Title *</label
+                >
+                <input
+                  type="text"
+                  id="blogTitle"
+                  name="title"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-800 dark:text-gray-100"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label
+                  for="blogContent"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Content *</label
+                >
+                <textarea
+                  id="blogContent"
+                  name="content"
+                  rows="12"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:ring-primary focus:border-primary dark:bg-gray-800 dark:text-gray-100"
+                  placeholder="Write your blog content here..."
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  for="blogExcerpt"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Excerpt</label
+                >
+                <textarea
+                  id="blogExcerpt"
+                  name="excerpt"
+                  rows="3"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-800 dark:text-gray-100"
+                  placeholder="Brief summary of your blog post..."
+                ></textarea>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  Leave empty to auto-generate from content
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="blogStatus"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Status</label
+                >
+                <select
+                  id="blogStatus"
+                  name="status"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-800 dark:text-gray-100"
+                >
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="blogTags"
+                  class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >Tags</label
+                >
+                <input
+                  type="text"
+                  id="blogTags"
+                  name="tags"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary dark:bg-gray-800 dark:text-gray-100"
+                  placeholder="technology, programming, web"
+                />
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  Separate tags with commas
+                </p>
+              </div>
+
+              <div class="flex items-center">
+                <input
+                  type="checkbox"
+                  id="blogFeatured"
+                  name="featured"
+                  class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+                />
+                <label
+                  for="blogFeatured"
+                  class="ml-2 block text-sm text-gray-700 dark:text-gray-300"
+                  >Featured Post</label
+                >
+              </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-3">
+              <button
+                type="button"
+                id="cancelBlog"
+                class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                id="saveBlog"
+                class="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-secondary rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+              >
+                Save Blog Post
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-gray-300">
+            &copy; 2024 Axia Blog Platform. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

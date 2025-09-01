@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog - Axia Blog Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#3B82F6", secondary: "#1E40AF" },
+          },
+        },
+        darkMode: "class",
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-950 min-h-screen antialiased">
+    <nav class="sticky top-0 z-40 bg-white/70 dark:bg-gray-900/60 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary text-white shadow-sm">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/>
+                <circle cx="12" cy="12" r="9"/>
+              </svg>
+            </span>
+            <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Axia Blog</a>
+          </div>
+          <div class="flex items-center space-x-1 sm:space-x-2">
+            <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Home</a>
+            <a href="blogs.html" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Blogs</a>
+            <a href="dashboard.html" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition hidden sm:inline-block">Dashboard</a>
+            <a href="login.html" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Login</a>
+            <a href="register.html" class="hidden sm:inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md text-sm font-medium shadow-sm transition">Register</a>
+            <button id="logoutBtn" class="hidden px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Logout</button>
+            <button id="themeToggle" aria-label="Toggle theme" class="ml-1 inline-flex items-center justify-center h-9 w-9 rounded-md border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+              <svg id="iconSun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"/>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+              </svg>
+              <svg id="iconMoon" class="h-5 w-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Loading -->
+      <div id="blogLoading" class="text-center py-12">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Loading blog...</p>
+      </div>
+
+      <!-- Error -->
+      <div id="blogError" class="hidden text-center py-12">
+        <div class="text-red-500 mb-4">
+          <svg class="h-12 w-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Failed to load blog</h3>
+        <p class="text-gray-600 dark:text-gray-300" id="blogErrorMessage"></p>
+      </div>
+
+      <!-- Blog Content -->
+      <article id="blogArticle" class="hidden">
+        <header class="mb-6">
+          <h1 id="blogTitle" class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight"></h1>
+          <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
+            <span id="blogMeta"></span>
+            <span id="blogReadTime"></span>
+          </div>
+          <div id="tagsContainer" class="mt-4 flex flex-wrap gap-2"></div>
+        </header>
+        <div id="blogContent" class="text-gray-800 dark:text-gray-200 leading-7 whitespace-pre-line"></div>
+      </article>
+
+      <!-- Comments -->
+      <section id="commentsSection" class="mt-12">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Comments</h2>
+        <div id="commentsContainer" class="space-y-4"></div>
+
+        <!-- New Comment -->
+        <div class="mt-8">
+          <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Add a comment</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Comments are moderated before publishing.</p>
+          <form id="commentForm" class="space-y-3">
+            <textarea id="commentContent" rows="4" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-900 dark:text-gray-100" placeholder="Write your comment..."></textarea>
+            <div class="flex items-center justify-between">
+              <a href="login.html" id="loginPrompt" class="hidden text-sm text-primary hover:text-secondary">Sign in to comment</a>
+              <button type="submit" id="submitComment" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-md font-medium">Post Comment</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-gray-300">&copy; 2024 Axia Blog Platform. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/blog.js"></script>
+  </body>
+  </html>
+
